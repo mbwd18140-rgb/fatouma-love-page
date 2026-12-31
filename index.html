@@ -11,6 +11,53 @@
             <h1>To My Little Princess</h1>
        <p>My little princess, distance may separate us, but my heart is always with you. Every call, every smile, and every moment with you makes my life more beautiful. You are my greatest blessing, my sweetest dream, and the love I never want to lose.</p>
          </main>
+   
+<style>
+  .floating-heart {
+    position: fixed;
+    bottom: -40px;
+    left: var(--x);
+    font-size: var(--size);
+    animation: fly 6s linear forwards;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  @keyframes fly {
+    0% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+</style>
+
+<script>
+  const hearts = ["❤️", "💗", "💕", "💖", "💘"];
+
+  function createHeart() {
+    const heart = document.createElement("span");
+    heart.className = "floating-heart";
+    heart.textContent =
+      hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.setProperty("--x", Math.random() * 95 + "vw");
+    heart.style.setProperty("--size", 18 + Math.random() * 25 + "px");
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 500);
+</script>
+
       </body>
    </html>
             
